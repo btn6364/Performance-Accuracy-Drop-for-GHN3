@@ -37,7 +37,7 @@ val_loader, num_classes = image_loader(args.dataset,
 
 model = eval(f'torchvision.models.{args.arch}(num_classes=num_classes)').to(args.device)
 model = adjust_net(model, large_input=is_imagenet)
-state_dict = torch.load(args.ckpt, map_location=args.device)
+state_dict = torch.load(args.ckpt, map_location=args.device, weights_only=False)
 epoch = step = -1
 if 'state_dict' in state_dict:
     if 'epoch' in state_dict:
